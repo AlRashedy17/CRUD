@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD</title>
+     <!-- Font Awesome -->
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+     <!-- Bootstrap style -->
+    <link rel="stylesheet" href="CSS/bootstrap.min.css">
+      <!-- Main style -->
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+    
+
+    <section class="bg-info  w-75 mx-auto p-3 rounded-3">
+        <h2 class="text-center">CRUD Operation</h2>
+        <div class="form-floating mb-3">
+  <input oninput="validateName()" type="text" class="form-control  " id="ProductName" placeholder="">
+  <label for="ProductName">Product Name</label>
+  <p id="alertMsg" class="alert alert-danger d-none">Name must start with a capital letter and a mimum of 4 characters and maximum of 20</p>
+</div>
+        <div class="form-floating mb-3">
+  <input oninput="validatePrice()" type="number" class="form-control" id="ProductPrice" placeholder="">
+  <label for="productPrice">Product Price</label>
+  <p id="pricemsg" class="alert alert-danger d-none">price must be between 1000 and 100000</p>
+</div>
+        <div class="form-floating mb-3">
+  <input oninput="validateCategory()" type="text" class="form-control" id="ProductCateogry" placeholder="">
+  <label for="ProductCateogry">Product Cateogry</label>
+  <p id="categorymsg" class="alert alert-danger d-none">Category must start with a capital letter and a mimum of 4 characters and maximum of 10</p></p>
+  </div>
+        <div class="form-floating mb-3">
+  <textarea oninput="validateDescription()" style="height: 100px;" class="form-control" id="productDescription" placeholder=""></textarea>
+  <label for="productDescription">Product Description</label>
+  <p id="desmsg" class="alert alert-danger d-none"> Description must be between 3 and 100</p>
+</div>
+        <div class="form-floating mb-3">
+  <input type="file" class="form-control" id="productImage" placeholder="">
+  <label for="productImage">Product Image</label>
+</div>
+ <button onclick="addProduct()" class="btn btn-primary">add product</button>
+
+   
+    </section>
+    
+    <input id="searchInput" oninput="searchProduct()" type="search" class="form-control w-50 mx-auto my-3" placeholder="Search">
+
+    <section class="my-5">
+        <div class="container">
+            <div id="rowData" class="row g-3">
+            </div>
+        </div>
+    </section>
+ 
+      <!-- Sweet Alert -->
+      <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- BootS -->
+     <script src="JS/bootstrap.bundle.min.js"></script>
+    <!-- Main script -->
+     <script src="JS/main.js"></script>
+</body>
+</html>
